@@ -266,10 +266,10 @@ h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
 .cap { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--sheet); color: var(--ink); font-family: var(--f-display); font-weight: 700; font-size: 0.98rem; text-decoration: none; line-height: 1; transition: background .15s, color .15s, transform .15s; }
 .cap:hover { background: var(--ink); color: var(--sheet); transform: translateY(-1px); }
 .offers-for { flex-basis: 100%; margin-top: 2px; font-size: 1rem; color: var(--ink-soft); }
-.bbq-head { margin-top: clamp(28px, 4vw, 40px); max-width: 60ch; }
+.bbq-head { max-width: 60ch; }
 .bbq-h { max-width: 44ch; font-family: var(--f-display); font-weight: 750; font-stretch: 100%; font-size: clamp(1.15rem, 1rem + 0.9vw, 1.5rem); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
-.hero .bbq { margin-top: 14px; }
-.hero .markup { margin-top: clamp(28px, 4vw, 44px); max-width: 46rem; scroll-margin-top: 90px; }
+.oneliner .bbq { margin-top: 14px; }
+.oneliner .markup { margin-top: clamp(28px, 4vw, 44px); max-width: 46rem; scroll-margin-top: 90px; }
 .hero .specs { margin-top: 24px; }
 .hero-title {
   font-size: clamp(2.3rem, 1.25rem + 4.4vw, 4.35rem);
@@ -294,11 +294,16 @@ h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
 .lede { font-family: var(--f-display); font-size: var(--step-2); font-weight: 750; line-height: 1.25; max-width: 30ch; text-wrap: balance; }
 .hero-sub { margin-top: 12px; max-width: 52ch; font-size: 1.125rem; color: var(--ink-soft); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; max-width: 34rem; margin-top: 32px; background: var(--ink); border: 1px solid var(--ink); }
-.specs li { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px; background: var(--sheet); }
-.specs b { font-family: var(--f-display); font-weight: 850; font-stretch: 106%; font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
-.specs span { font-size: 0.9rem; line-height: 1.3; color: var(--ink-soft); }
-@media (max-width: 360px) { .specs b { font-size: 1.1rem; } .specs li { padding: 12px; } }
+.specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 32px 0 0; padding: 0; list-style: none; }
+.specs li { --acc: var(--blue); position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px 18px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 1px 0 var(--rule), 0 10px 24px -18px rgba(18,21,56,.35); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.specs li::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--acc); }
+.specs li:hover { transform: translateY(-2px); box-shadow: 0 1px 0 var(--rule), 0 16px 30px -18px rgba(18,21,56,.45); }
+.specs .sp-red { --acc: var(--red); } .specs .sp-hi { --acc: var(--hi); } .specs .sp-ink { --acc: var(--ink); }
+.specs i { font-style: normal; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.specs b { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.55rem); line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
+.specs span { margin-top: auto; font-size: 0.9rem; line-height: 1.4; color: var(--ink-soft); }
+@media (max-width: 960px) { .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; } }
+@media (max-width: 360px) { .specs { gap: 8px; } .specs li { padding: 14px 12px 12px; } .specs b { font-size: 1.1rem; } }
 .worked { margin-top: 16px; max-width: 34rem; font-family: var(--f-mono); font-size: 0.75rem; line-height: 1.7; color: var(--ink-soft); }
 .worked .lbl { margin-right: 4px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
 .worked .co { white-space: nowrap; }
@@ -1373,6 +1378,7 @@ textarea, input, .contact-value, .contact-value * { -webkit-user-select: text; u
   .btn { min-height: 44px; }
   h1, h2 { overflow-wrap: anywhere; }
   .specs b { font-size: 1.15rem; }
+  .specs li { padding: 14px 14px 12px; }
   .face-sm { width: 44px; height: 44px; }
 }
 @media (max-width: 420px) {
@@ -1395,10 +1401,10 @@ textarea, input, .contact-value, .contact-value * { -webkit-user-select: text; u
 @keyframes introString { to { stroke-dashoffset: 0; } }
 @keyframes introWord { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes introOut { to { transform: translateY(-101%); } }
-.has-intro .hero-title .hl, .has-intro .hero-sub, .has-intro .byline, .has-intro .hero .bbq { animation: heroIn .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(1.35s + var(--d, 0) * .09s); }
-.has-intro .hero-title .hl:nth-child(2) { --d: 1; } .has-intro .hero-sub { --d: 2; } .has-intro .hero .bbq { --d: 3; }
+.has-intro .hero-title .hl, .has-intro .hero-sub, .has-intro .byline, .has-intro .hero .specs { animation: heroIn .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(1.35s + var(--d, 0) * .09s); }
+.has-intro .hero-title .hl:nth-child(2) { --d: 1; } .has-intro .hero-sub { --d: 2; } .has-intro .hero .specs { --d: 3; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .intro { display: none; } .has-intro .hero-title .hl, .has-intro .hero-sub, .has-intro .byline, .has-intro .hero .bbq { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } .has-intro .hero-title .hl, .has-intro .hero-sub, .has-intro .byline, .has-intro .hero .specs { animation: none; } }
 
 /* ---- Kite cursor + ink string ---- */
 .ink { position: fixed; inset: 0; z-index: 1900; pointer-events: none; display: none; }
@@ -1479,63 +1485,14 @@ html.kite-on input, html.kite-on textarea, html.kite-on select { cursor: auto; }
     </div>
     <div class="cta-row">
       <a class="btn btn-solid" href="https://cal.com/umer.sohail/let-s-chat-product-marketing" target="_blank" rel="noopener" data-cal>Win more deals <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="#markup">See a grilled headline</a>
-    </div>
-    <div class="bbq-head">
-      <h2 class="bbq-h" id="bbq-h">Try it: paste your one&#8209;liner, hit Grill it, and see what a friend&nbsp;hears.</h2>
-    </div>
-    <div class="bbq" id="bbq" aria-labelledby="bbq-h">
-      <div class="bbq-input">
-        <label for="bbq-text" class="mini">Your one-liner</label>
-        <textarea id="bbq-text" rows="5" spellcheck="true">Acme is an AI-powered, all-in-one platform that empowers modern teams to unlock seamless, data-driven collaboration at scale.</textarea>
-        <p class="bbq-hint" id="bbq-hint">Burnt on purpose. Swap in yours and hit Grill it.</p>
-        <div class="bbq-actions">
-          <button type="button" class="btn btn-solid" id="bbq-run">Grill it</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="bbq-bad">Load a burnt one</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="bbq-good">Load a juicy one</button>
-        </div>
-      </div>
-      <div class="bbq-out" aria-live="polite">
-        <div class="score-row">
-          <p class="score"><span id="bbq-score">20</span><span class="of">/100</span></p>
-          <p class="verdict" id="bbq-verdict" data-tone="fail">Your friend went to get another drink. They're not coming back.</p>
-        </div>
-        <div class="meter" id="bbq-meter" data-tone="fail" aria-hidden="true"><span id="bbq-bar" style="width: 20%"></span></div>
-        <ul class="checks" id="bbq-checks"><li data-pass="true"><span class="mark" aria-hidden="true">✓</span><span class="sr">Pass: </span><span>Short enough to say between bites (17 words)</span></li><li data-pass="false"><span class="mark" aria-hidden="true">✕</span><span class="sr">Needs work: </span><span>8 buzzwords nobody says at a party</span></li><li data-pass="true"><span class="mark" aria-hidden="true">✓</span><span class="sr">Pass: </span><span>Says who it&#39;s for</span></li><li data-pass="false"><span class="mark" aria-hidden="true">✕</span><span class="sr">Needs work: </span><span>No number, no detail, just vibes</span></li><li data-pass="true"><span class="mark" aria-hidden="true">✓</span><span class="sr">Pass: </span><span>One breath per sentence (avg 17 words)</span></li></ul>
-        <div class="hits" id="bbq-hits"><span class="chip"><s>AI-powered</s><span>Powered to do what, exactly?</span></span><span class="chip"><s>all-in-one</s><span>All of what, in one what?</span></span><span class="chip"><s>platform</s><span>A platform for what, exactly?</span></span><span class="chip"><s>empowers</s><span>Help them do what?</span></span><span class="chip"><s>unlock</s><span>What was locked?</span></span><span class="chip"><s>seamless</s><span>Says who?</span></span><span class="chip"><s>data-driven</s><span>Which data, driving which decision?</span></span><span class="chip"><s>at scale</s><span>At what scale?</span></span></div>
-      </div>
+      <a class="btn btn-ghost" href="#oneliner">Test your one&#8209;liner</a>
     </div>
     <ul class="specs" aria-label="Credentials">
-      <li><b>10+ years</b><span>in marketing &amp; tech</span></li>
-      <li><b>€-impact</b><span>positioning tied to MRR, win rate, and&nbsp;pipeline</span></li>
-      <li><b>Dev + buyer</b><span>Engineer, TU Munich MSc. US and&nbsp;Germany.</span></li>
-      <li><b>0 × “seamless”</b><span>in 10 years of copy.&nbsp;Allegedly.</span></li>
+      <li class="sp-blue"><i>Experience</i><b>10+ years</b><span>in B2B marketing, product, and&nbsp;tech</span></li>
+      <li class="sp-red"><i>Impact</i><b>Multi&#8209;million €</b><span>in revenue and one acquisition, tied to&nbsp;positioning</span></li>
+      <li class="sp-hi"><i>Background</i><b>Engineer turned marketer</b><span>Speaks dev and buyer. Across the US and&nbsp;Germany.</span></li>
+      <li class="sp-ink"><i>House rule</i><b>0 × “seamless”</b><span>in 10 years of copy.&nbsp;Allegedly.</span></li>
     </ul>
-    <figure class="markup" id="markup" aria-labelledby="markup-cap">
-        <figcaption id="markup-cap" class="markup-head"><span>Worked example</span><span>A headline, grilled</span></figcaption>
-        <div class="markup-block">
-          <p class="tag tag-red">Before</p>
-          <p class="before-text">The <s class="mk" style="--i:0">AI-powered</s><sup>1</sup>, <s class="mk" style="--i:1">all-in-one</s><sup>2</sup> platform that <s class="mk" style="--i:2">empowers</s><sup>3</sup> teams to <s class="mk" style="--i:3">unlock</s><sup>4</sup> <s class="mk" style="--i:4">seamless</s><sup>5</sup>&nbsp;collaboration.</p>
-          <ol class="notes">
-            <li>Powered to do what?</li>
-            <li>All of what, in one what?</li>
-            <li>Help them do what?</li>
-            <li>What was locked?</li>
-            <li>Says who?</li>
-          </ol>
-        </div>
-        <div class="markup-block">
-          <p class="tag tag-blue">After</p>
-          <p class="after-text"><span class="win" style="--i:0">Finance teams</span><sup>1</sup> close the month in <span class="win" style="--i:1">2 days instead of 10</span><sup>2</sup>. <span class="win" style="--i:2">No new hires. No spreadsheet archaeology.</span><sup>3</sup></p>
-          <ol class="notes notes-win">
-            <li>Who it's for</li>
-            <li>What changes, in a number</li>
-            <li>What they get to stop doing</li>
-          </ol>
-          <p class="dim"><span>17 words · passes the BBQ test</span></p>
-        </div>
-        <p class="markup-foot">Invented example. Yours gets this treatment with your customers' own words.</p>
-      </figure>
   </div>
 </header>
 
@@ -1719,6 +1676,61 @@ html.kite-on input, html.kite-on textarea, html.kite-on select { cursor: auto; }
       <p class="mini">Products and services</p>
       <div class="ticker rev"><ul class="ticker-track"><li class="ai">AI SaaS</li><li class="ai">AI MVPs</li><li class="ai">AI data strategy</li><li>Workflow automation apps</li><li>Database apps</li><li>Knowledge management tools</li><li>Marketplace apps</li><li>LiDAR sensors</li><li>IoT, 5G, and smart buildings</li><li class="ai" aria-hidden="true">AI SaaS</li><li class="ai" aria-hidden="true">AI MVPs</li><li class="ai" aria-hidden="true">AI data strategy</li><li aria-hidden="true">Workflow automation apps</li><li aria-hidden="true">Database apps</li><li aria-hidden="true">Knowledge management tools</li><li aria-hidden="true">Marketplace apps</li><li aria-hidden="true">LiDAR sensors</li><li aria-hidden="true">IoT, 5G, and smart buildings</li></ul></div>
     </div>
+  </div>
+</section>
+
+<section class="section oneliner" id="oneliner" aria-labelledby="bbq-h">
+  <div class="wrap">
+    <p class="eyebrow">The party test</p>
+    <div class="bbq-head">
+      <h2 class="bbq-h" id="bbq-h">Try it: paste your one&#8209;liner, hit Grill it, and see what a friend&nbsp;hears.</h2>
+    </div>
+    <div class="bbq" id="bbq" aria-labelledby="bbq-h">
+      <div class="bbq-input">
+        <label for="bbq-text" class="mini">Your one-liner</label>
+        <textarea id="bbq-text" rows="5" spellcheck="true">Acme is an AI-powered, all-in-one platform that empowers modern teams to unlock seamless, data-driven collaboration at scale.</textarea>
+        <p class="bbq-hint" id="bbq-hint">Burnt on purpose. Swap in yours and hit Grill it.</p>
+        <div class="bbq-actions">
+          <button type="button" class="btn btn-solid" id="bbq-run">Grill it</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="bbq-bad">Load a burnt one</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="bbq-good">Load a juicy one</button>
+        </div>
+      </div>
+      <div class="bbq-out" aria-live="polite">
+        <div class="score-row">
+          <p class="score"><span id="bbq-score">20</span><span class="of">/100</span></p>
+          <p class="verdict" id="bbq-verdict" data-tone="fail">Your friend went to get another drink. They're not coming back.</p>
+        </div>
+        <div class="meter" id="bbq-meter" data-tone="fail" aria-hidden="true"><span id="bbq-bar" style="width: 20%"></span></div>
+        <ul class="checks" id="bbq-checks"><li data-pass="true"><span class="mark" aria-hidden="true">✓</span><span class="sr">Pass: </span><span>Short enough to say between bites (17 words)</span></li><li data-pass="false"><span class="mark" aria-hidden="true">✕</span><span class="sr">Needs work: </span><span>8 buzzwords nobody says at a party</span></li><li data-pass="true"><span class="mark" aria-hidden="true">✓</span><span class="sr">Pass: </span><span>Says who it&#39;s for</span></li><li data-pass="false"><span class="mark" aria-hidden="true">✕</span><span class="sr">Needs work: </span><span>No number, no detail, just vibes</span></li><li data-pass="true"><span class="mark" aria-hidden="true">✓</span><span class="sr">Pass: </span><span>One breath per sentence (avg 17 words)</span></li></ul>
+        <div class="hits" id="bbq-hits"><span class="chip"><s>AI-powered</s><span>Powered to do what, exactly?</span></span><span class="chip"><s>all-in-one</s><span>All of what, in one what?</span></span><span class="chip"><s>platform</s><span>A platform for what, exactly?</span></span><span class="chip"><s>empowers</s><span>Help them do what?</span></span><span class="chip"><s>unlock</s><span>What was locked?</span></span><span class="chip"><s>seamless</s><span>Says who?</span></span><span class="chip"><s>data-driven</s><span>Which data, driving which decision?</span></span><span class="chip"><s>at scale</s><span>At what scale?</span></span></div>
+      </div>
+    </div>
+    <figure class="markup" id="markup" aria-labelledby="markup-cap">
+        <figcaption id="markup-cap" class="markup-head"><span>Worked example</span><span>A headline, grilled</span></figcaption>
+        <div class="markup-block">
+          <p class="tag tag-red">Before</p>
+          <p class="before-text">The <s class="mk" style="--i:0">AI-powered</s><sup>1</sup>, <s class="mk" style="--i:1">all-in-one</s><sup>2</sup> platform that <s class="mk" style="--i:2">empowers</s><sup>3</sup> teams to <s class="mk" style="--i:3">unlock</s><sup>4</sup> <s class="mk" style="--i:4">seamless</s><sup>5</sup>&nbsp;collaboration.</p>
+          <ol class="notes">
+            <li>Powered to do what?</li>
+            <li>All of what, in one what?</li>
+            <li>Help them do what?</li>
+            <li>What was locked?</li>
+            <li>Says who?</li>
+          </ol>
+        </div>
+        <div class="markup-block">
+          <p class="tag tag-blue">After</p>
+          <p class="after-text"><span class="win" style="--i:0">Finance teams</span><sup>1</sup> close the month in <span class="win" style="--i:1">2 days instead of 10</span><sup>2</sup>. <span class="win" style="--i:2">No new hires. No spreadsheet archaeology.</span><sup>3</sup></p>
+          <ol class="notes notes-win">
+            <li>Who it's for</li>
+            <li>What changes, in a number</li>
+            <li>What they get to stop doing</li>
+          </ol>
+          <p class="dim"><span>17 words · passes the party test</span></p>
+        </div>
+        <p class="markup-foot">Invented example. Yours gets this treatment with your customers' own words.</p>
+      </figure>
   </div>
 </section>
 
