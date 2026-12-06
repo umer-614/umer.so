@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://umer.so/sitemap.xml
